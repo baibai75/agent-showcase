@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视频号文案拆解 & 二创 Agent · 公开演示</title>
+<meta name="description" content="视频号图书带货脚本拆解与二创 Agent 的公开展示页：功能、工作流、规范与能力边界。纯静态演示，无 API 接入，数据零暴露。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EF;
+  --paper-2:#F3ECE0;
+  --ink:#201A15;
+  --ink-2:#5C5145;
+  --ink-3:#8A7C6C;
+  --cinnabar:#A93B26;
+  --cinnabar-deep:#8C2F1E;
+  --cinnabar-soft:#F0DCD4;
+  --line:#E2D8C8;
+  --dark:#171310;
+  --dark-2:#221C17;
+  --dark-line:#3A3129;
+  --ok:#3F7A50;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono","JetBrains Mono","Menlo",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased}
+::selection{background:var(--cinnabar);color:#fff}
+.container{max-width:1120px;margin:0 auto;padding:0 28px}
+a{color:inherit;text-decoration:none}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:24px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:900;font-size:17px}
+.seal{width:32px;height:32px;border:2px solid var(--cinnabar);color:var(--cinnabar);display:grid;place-items:center;font-size:15px;font-family:var(--serif);border-radius:5px;transform:rotate(-3deg)}
+.nav-links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--ink-2)}
+.nav-links a:hover{color:var(--cinnabar)}
+.nav-badge{font-size:12px;border:1px solid var(--line);color:var(--ink-3);padding:4px 10px;border-radius:99px;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{padding:84px 0 64px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.14em;color:var(--cinnabar);font-weight:500;margin-bottom:22px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--cinnabar)}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(32px,4.6vw,52px);line-height:1.28;letter-spacing:.01em}
+h1 .accent{color:var(--cinnabar)}
+.sub{margin-top:22px;font-size:17px;color:var(--ink-2);max-width:34em}
+.cta-row{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:8px;font-size:15px;font-weight:500;transition:.18s}
+.btn-primary{background:var(--cinnabar);color:#fff}
+.btn-primary:hover{background:var(--cinnabar-deep);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--ink-3);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.safety-strip{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.safety-strip span{font-size:12.5px;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);padding:5px 12px;border-radius:99px}
+
+/* pipeline card */
+.pipe{background:var(--dark);color:#EFE7DC;border-radius:14px;padding:26px 26px 20px;font-family:var(--mono);font-size:12.5px;box-shadow:0 24px 48px -20px rgba(23,19,16,.45)}
+.pipe-head{display:flex;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--dark-line);margin-bottom:14px;color:#A99B8B}
+.dot{width:9px;height:9px;border-radius:50%}
+.dot.r{background:#E76F51}.dot.y{background:#E9C46A}.dot.g{background:#8AB17D}
+.pipe-step{display:flex;gap:12px;padding:7px 0;align-items:baseline}
+.pipe-step .n{color:var(--cinnabar);font-weight:700;min-width:22px}
+.pipe-step .t{color:#EFE7DC}
+.pipe-step .a{color:#8C7F6F;margin-left:auto;font-size:11px;white-space:nowrap}
+.pipe-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--dark-line);display:flex;justify-content:space-between;font-size:11.5px;color:#8C7F6F}
+
+/* ---------- section base ---------- */
+section{padding:76px 0;border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:44px;max-width:640px}
+.sec-kicker{font-size:12.5px;letter-spacing:.16em;color:var(--cinnabar);font-weight:500;margin-bottom:12px}
+.sec-title{font-family:var(--serif);font-weight:900;font-size:clamp(24px,3vw,34px);line-height:1.3}
+.sec-desc{margin-top:14px;color:var(--ink-2);font-size:15.5px}
+
+/* ---------- features ---------- */
+.feat-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.feat{background:var(--paper);padding:26px 28px;display:flex;gap:18px}
+.feat .num{font-family:var(--serif);font-weight:700;color:var(--cinnabar);font-size:20px;line-height:1}
+.feat h3{font-size:16.5px;font-family:var(--serif);font-weight:700;margin-bottom:6px}
+.feat p{font-size:13.8px;color:var(--ink-2)}
+
+/* ---------- workflow ---------- */
+.wf{position:relative;padding-left:34px;border-left:1px solid var(--line)}
+.wf-item{position:relative;padding:0 0 26px 18px}
+.wf-item::before{content:"";position:absolute;left:-7px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--cinnabar)}
+.wf-item:last-child{padding-bottom:4px}
+.wf-item .step{font-family:var(--mono);font-size:11.5px;color:var(--cinnabar);letter-spacing:.08em}
+.wf-item h4{font-family:var(--serif);font-size:16px;font-weight:700;margin:4px 0 4px}
+.wf-item p{font-size:14px;color:var(--ink-2)}
+
+/* ---------- demo ---------- */
+.demo{background:var(--dark);color:#EFE7DC;border-bottom:1px solid var(--dark-line)}
+.demo .sec-title{color:#F5EEE3}
+.demo .sec-desc{color:#B7A895}
+.demo-window{background:var(--dark-2);border:1px solid var(--dark-line);border-radius:14px;overflow:hidden;font-family:var(--mono);font-size:13px}
+.demo-bar{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--dark-line);color:#A99B8B;font-size:12px}
+.demo-bar .dots{display:flex;gap:6px;margin-right:10px}
+.demo-body{padding:22px 26px;min-height:340px;line-height:1.9}
+.demo-input{border:1px dashed var(--dark-line);border-radius:8px;padding:12px 16px;color:#D8CCBB;display:flex;gap:10px;align-items:center;font-size:13px}
+.demo-input .ic{color:var(--cinnabar)}
+.demo-log{color:#CFC4B3}
+.demo-log .ts{color:#7A6D5E;margin-right:8px}
+.demo-log .ok{color:#A9C9A5}
+.demo-log .err{color:#E76F51}
+.demo-out{background:#14100D;border:1px solid var(--dark-line);border-radius:8px;padding:14px 18px;margin-top:14px;white-space:pre-wrap;color:#E8DECC}
+.demo-out .label{color:var(--cinnabar);font-weight:700}
+.demo-actions{margin-top:22px;display:flex;gap:12px;align-items:center}
+.demo-note{font-size:12.5px;color:#8C7F6F;margin-top:16px}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--cinnabar);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- spec ---------- */
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.spec-col h3{font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.spec-col h3 .tag{font-family:var(--mono);font-size:11px;color:var(--cinnabar);border:1px solid var(--cinnabar-soft);background:var(--cinnabar-soft);padding:2px 8px;border-radius:99px;font-weight:400}
+.spec-col ul{list-style:none}
+.spec-col li{font-size:14px;color:var(--ink-2);padding:7px 0 7px 22px;position:relative;border-bottom:1px dashed var(--line)}
+.spec-col li:last-child{border-bottom:none}
+.spec-col li::before{content:"—";position:absolute;left:0;color:var(--cinnabar)}
+
+/* ---------- boundary ---------- */
+.bound{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.bound .box{background:var(--paper);padding:26px 28px}
+.bound h3{font-family:var(--serif);font-size:16.5px;font-weight:700;margin-bottom:14px}
+.bound .can h3{color:var(--ok)}
+.bound .cannot h3{color:var(--cinnabar)}
+.bound ul{list-style:none}
+.bound li{font-size:13.8px;color:var(--ink-2);padding:5px 0 5px 20px;position:relative}
+.bound .can li::before{content:"✓";position:absolute;left:0;color:var(--ok)}
+.bound .cannot li::before{content:"✕";position:absolute;left:0;color:var(--cinnabar)}
+
+/* ---------- stack ---------- */
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{font-family:var(--mono);font-size:13px;border:1px solid var(--line);background:var(--paper-2);padding:8px 14px;border-radius:8px;color:var(--ink)}
+
+/* ---------- footer ---------- */
+footer{padding:48px 0;background:var(--ink);color:#A99B8B;font-size:13px}
+footer .container{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer strong{color:#EFE7DC;font-family:var(--serif)}
+footer a{color:#D8CCBB;border-bottom:1px solid var(--dark-line)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .feat-list,.spec-grid,.bound{grid-template-columns:1fr}
+  .nav-links{display:none}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cursor{animation:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo"><span class="seal">规</span>视频号文案拆解&nbsp;·&nbsp;二创 Agent</div>
+    <div class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#workflow">工作流</a>
+      <a href="#demo">模拟演示</a>
+      <a href="#spec">规范</a>
+      <a href="#boundary">能力边界</a>
+      <a href="#stack">技术栈</a>
+    </div>
+    <span class="nav-badge">纯静态展示 · 零 API</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">AGENT PROFILE · feishu-script-remix</div>
+      <h1>把一条竞品带货视频，<br>变成一套<span class="accent">能直接投产</span>的二创脚本</h1>
+      <p class="sub">视频号图书带货脚本拆解与二创 Agent：自动完成视频解析、中文转写与校对、书名识别与图书信息核验、用户洞察、结构拆解、基本大纲、新开头与二创脚本生成，并回写飞书多维表格。全程可追溯、可检查、可复核。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#demo">▶ 观看模拟演示</a>
+        <a class="btn btn-ghost" href="#boundary">查看能力边界</a>
+      </div>
+      <div class="safety-strip">
+        <span>✓ 纯静态展示</span>
+        <span>✓ 零 API 接入</span>
+        <span>✓ 数据零暴露</span>
+        <span>✓ 他人无法调用</span>
+      </div>
+    </div>
+    <div class="pipe">
+      <div class="pipe-head"><span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span> pipeline · 处理管线</div>
+      <div class="pipe-step"><span class="n">01</span><span class="t">素材文件夹 · 新视频入库</span><span class="a">watch</span></div>
+      <div class="pipe-step"><span class="n">02</span><span class="t">ffmpeg 解析 · 提取音频</span><span class="a">ffprobe</span></div>
+      <div class="pipe-step"><span class="n">03</span><span class="t">faster-whisper 中文转写</span><span class="a">stt</span></div>
+      <div class="pipe-step"><span class="n">04</span><span class="t">逐字稿校对 · 同音字修正</span><span class="a">proof</span></div>
+      <div class="pipe-step"><span class="n">05</span><span class="t">书名识别 · 图书信息核验</span><span class="a">verify</span></div>
+      <div class="pipe-step"><span class="n">06</span><span class="t">用户洞察 · 结构拆解</span><span class="a">analysis</span></div>
+      <div class="pipe-step"><span class="n">07</span><span class="t">大纲 · 新开头 · 二创脚本</span><span class="a">remix</span></div>
+      <div class="pipe-step"><span class="n">08</span><span class="t">写回飞书多维表格</span><span class="a">bitable</span></div>
+      <div class="pipe-foot"><span>状态机：处理中 → 已完成 / 异常</span><span>失败自动备份重试</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">WHAT IT DOES</div>
+      <h2 class="sec-title">从一条视频，到一套完整交付物</h2>
+      <p class="sec-desc">每条视频素材经过全自动流水线，产出 12 项结构化结果：从可核对的逐字稿，到可直接进入后续生产的二创脚本。</p>
+    </div>
+    <div class="feat-list">
+      <div class="feat"><span class="num">01</span><div><h3>视频解析与音频提取</h3><p>读取视频时长、编码、分辨率等基础信息，提取可转写的音频轨；单条任务异常自动隔离，不阻塞整批。</p></div></div>
+      <div class="feat"><span class="num">02</span><div><h3>中文逐字转写</h3><p>faster-whisper 识别口播，输出带时间戳的逐字稿；无口播视频则按画面顺序提取文字，规则互不混淆。</p></div></div>
+      <div class="feat"><span class="num">03</span><div><h3>画面文字识别</h3><p>OpenCV 按时间间隔抽帧，tesseract 中文语言包 OCR，用于辅助书名识别；有口播时画面文字绝不混入逐字稿。</p></div></div>
+      <div class="feat"><span class="num">04</span><div><h3>转写校对</h3><p>修正 ASR 同音字错别字（党建牌→挡箭牌），保留说话人口语特征；不确定处标注"待复核"，绝不静默猜测。</p></div></div>
+      <div class="feat"><span class="num">05</span><div><h3>书名识别与图书核验</h3><p>综合口播与画面识别书名；通过出版社、书目、权威媒体等多来源核验，信息可追溯，奖项销量无官方依据不用。</p></div></div>
+      <div class="feat"><span class="num">06</span><div><h3>用户洞察</h3><p>沿"触发背景 → 决策画像 → 场景 → 情绪 → 痛点 → 真实问题 → 图书承接"七段链路生成，逐项标注推断依据。</p></div></div>
+      <div class="feat"><span class="num">07</span><div><h3>结构拆解 · 大纲 · 新开头</h3><p>按实际功能拆段，识别钩子机制；大纲保留功能顺序但去除原文表达；只生成一个新开头，保留人群与痛点、重构角度。</p></div></div>
+      <div class="feat"><span class="num">08</span><div><h3>二创脚本</h3><p>基于大纲与新开头生成完整脚本，明显区别于原文；不虚构图书商品信息，无夸大绝对化风险表达，相似度可量化检查。</p></div></div>
+      <div class="feat"><span class="num">09</span><div><h3>飞书多维表格回写</h3><p>创建记录、上传视频附件、写入全部字段，状态机严格流转；写回失败自动建立同名备份，下次运行优先重试。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">HOW IT WORKS</div>
+      <h2 class="sec-title">严格执行的 11 步工作流</h2>
+      <p class="sec-desc">每一步都有明确规则与异常处理；任何一步无法确认，都不会被标记为"已完成"。</p>
+    </div>
+    <div class="wf">
+      <div class="wf-item"><span class="step">STEP 01</span><h4>触发与任务队列</h4><p>仅在收到明确指令后执行；优先重试上次写入失败的任务，再处理人工修正恢复的任务，最后按素材产生时间从新到旧处理新视频。</p></div>
+      <div class="wf-item"><span class="step">STEP 02</span><h4>登记任务状态</h4><p>以视频文件名为唯一标识创建记录，状态标记"处理中"，保存可追溯的源文件引用；附件上传失败不影响文本处理。</p></div>
+      <div class="wf-item"><span class="step">STEP 03</span><h4>识别内容类型</h4><p>判断是否有可识别口播：有口播逐字转写，无口播按画面顺序提取文字；语音或画面文字无法可靠识别时标记异常，不强行拆解。</p></div>
+      <div class="wf-item"><span class="step">STEP 04</span><h4>转写校对</h4><p>修正语音识别错别字、漏字、多字；保留说话人真实的语气词、重复、口误与方言口语；书名、谚语、成语、专有名词逐一核对；无法确定处标注"（音似X，待复核）"。</p></div>
+      <div class="wf-item"><span class="step">STEP 05</span><h4>识别书名</h4><p>综合口播与画面文字判断，不局限于单一来源；无法确定输出"无法识别"，不猜测不编造；口播与画面冲突时暂停等待人工确认。</p></div>
+      <div class="wf-item"><span class="step">STEP 06</span><h4>核验图书通用信息</h4><p>通过出版社、作者、版权方、正规书目或权威媒体核验；基础事实至少一个可靠来源；无官方依据的奖项销量名人推荐一律不用。</p></div>
+      <div class="wf-item"><span class="step">STEP 07</span><h4>生成用户洞察</h4><p>完整七段链路：触发背景、购买者与阅读者关系、身份阶段、期望结果、顾虑比较、确定性证据、使用场景、情绪、痛点、真实问题、图书承接。</p></div>
+      <div class="wf-item"><span class="step">STEP 08</span><h4>判断情绪与痛点</h4><p>以逐字稿与说话语气为主依据；核心痛点必须能被图书价值直接承接；真实问题最多向下推断两层，标注置信度。</p></div>
+      <div class="wf-item"><span class="step">STEP 09</span><h4>拆解结构</h4><p>开头钩子按完整功能段识别并标记主/辅助机制；其余按实际功能动态拆段，每段输出原文段落、段落作用、核心信息；缺失模块标"未出现"。</p></div>
+      <div class="wf-item"><span class="step">STEP 10</span><h4>大纲 · 新开头 · 二创</h4><p>大纲保留功能顺序与核心意思、去除原文表达；新开头只生成一个、保留核心人群与痛点、重构表达角度；二创脚本基于大纲与开头，逻辑通顺、表达自然、明显区别于原文。</p></div>
+      <div class="wf-item"><span class="step">STEP 11</span><h4>保存结果与批次汇报</h4><p>结果写回原飞书多维表格；失败任务建立同名备份、下次优先重试；批次结束输出完成/异常/写入失败数量与原因清单。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker" style="color:#E08A6E">LIVE MOCK · 模拟演示</div>
+      <h2 class="sec-title">点一下，看它怎么处理一条视频</h2>
+      <p class="sec-desc">以下为前端模拟的处理过程，内容均为演示数据，不涉及任何真实业务数据、凭据或 API 调用。</p>
+    </div>
+    <div class="demo-window">
+      <div class="demo-bar"><span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>agent-run · 模拟会话</div>
+      <div class="demo-body">
+        <div class="demo-input"><span class="ic">▸</span> 素材/酒桌规矩——中国人的规矩_示例.mp4 <span style="margin-left:auto;font-size:11px;color:#7A6D5E">演示输入</span></div>
+        <div class="demo-log" id="demoLog"></div>
+        <div class="demo-out" id="demoOut" style="display:none"></div>
+        <div class="demo-actions">
+          <button class="btn btn-primary" id="demoBtn" onclick="runDemo()">▶ 开始模拟处理</button>
+          <span class="demo-note">点击后逐步展示 11 个处理环节；全部为前端演示。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">OUTPUT STANDARDS</div>
+      <h2 class="sec-title">每一条任务，都按同一套标准交付</h2>
+      <p class="sec-desc">规范写入 Agent 的 Profile（SOUL），任何一条无法满足都不会标记"已完成"。</p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-col">
+        <h3>12 项输出标准 <span class="tag">必交</span></h3>
+        <ul>
+          <li>视频素材标识或文件名</li>
+          <li>视频附件或可追溯源文件引用</li>
+          <li>处理状态（处理中 / 已完成 / 异常）</li>
+          <li>完整逐字稿或画面文字稿（已校对）</li>
+          <li>书名识别结果</li>
+          <li>用户洞察（七段链路完整）</li>
+          <li>脚本结构拆解（原文/作用/核心信息）</li>
+          <li>基本大纲（去原文表达）</li>
+          <li>新开头（且只有一个）</li>
+          <li>二创脚本（完整、通顺、不相似）</li>
+          <li>图书通用信息与来源</li>
+          <li>异常原因或上传失败说明</li>
+        </ul>
+      </div>
+      <div class="spec-col">
+        <h3>质量红线 <span class="tag">自检</span></h3>
+        <ul>
+          <li>字段缺失、识别不可靠却继续拆解</li>
+          <li>口播与画面书名冲突却继续处理</li>
+          <li>未经核验使用奖项、销量、名人推荐</li>
+          <li>根据素材下载日期推断内容节点</li>
+          <li>二创脚本与原文过于相似</li>
+          <li>出现夸大、绝对化或高风险表达</li>
+          <li>写回失败后没有建立可恢复备份</li>
+          <li>逐字稿有明显 ASR 错别字未校对</li>
+          <li>语音不清时静默猜测原词</li>
+          <li>把机器识别错误误当说话人口误保留</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="boundary">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">CAPABILITY BOUNDARY</div>
+      <h2 class="sec-title">能做什么，不做什么</h2>
+      <p class="sec-desc">边界写在 Profile 里，Agent 严格自律；这也是对外展示时最重要的承诺。</p>
+    </div>
+    <div class="bound">
+      <div class="box can">
+        <h3>能做（授权环境内）</h3>
+        <ul>
+          <li>处理已放入指定素材文件夹的本地视频</li>
+          <li>完整执行转写、校对、书名识别与核验</li>
+          <li>生成洞察、拆解、大纲、新开头与二创脚本</li>
+          <li>写入授权的飞书多维表格并上传附件</li>
+          <li>任务隔离、失败备份与批次汇报</li>
+        </ul>
+      </div>
+      <div class="box cannot">
+        <h3>不做 / 边界</h3>
+        <ul>
+          <li>不自动抓取或下载视频号内容与外部链接</li>
+          <li>不处理未放入素材文件夹的视频</li>
+          <li>不生成 AI 图片或视频分镜，不参与剪辑</li>
+          <li>不分析视频发布后的表现数据</li>
+          <li>不猜测书名、不虚构图书或商品信息</li>
+          <li>不新增未经核验的价格、版本、册数、促销</li>
+          <li>不把候选资料自动写入二创脚本</li>
+          <li>不对外提供服务，不暴露任何凭据与数据</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">TECH STACK</div>
+      <h2 class="sec-title">内部技术栈</h2>
+      <p class="sec-desc">运行于本地授权环境（Python 3.11），不依赖任何外部调用即可完成全流程。</p>
+    </div>
+    <div class="stack">
+      <span>ffmpeg / ffprobe</span>
+      <span>faster-whisper</span>
+      <span>tesseract (chi_sim)</span>
+      <span>OpenCV</span>
+      <span>rapidfuzz</span>
+      <span>pydub · moviepy</span>
+      <span>飞书开放平台 API</span>
+      <span>飞书多维表格</span>
+      <span>Python 3.11</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div><strong>视频号文案拆解 &amp; 二创 Agent</strong><br>公开演示页 · Profile: feishu-script-remix</div>
+    <div>本页面为<b>纯静态展示</b>：不含任何真实业务数据、凭据或 API 调用；Agent 仅在授权环境内运行，不对公众提供服务。<br>© 2026 · 演示内容均为示例，非真实业务输出。</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var steps=[
+    {t:"解析视频", log:"ffprobe 读取时长 08:47 · 视频 h264 · 音频 aac", out:null},
+    {t:"提取音频", log:"ffmpeg 提取 16kHz 单声道音频轨", out:null},
+    {t:"中文转写", log:"faster-whisper · 语言 zh · 置信度 1.00", out:"[0.0-4.8s] 你有没有发现，中国酒桌上规矩特别多？\n[4.8-10.1s] 有人因为坐错位置，整顿饭都不敢抬头……（示例逐字稿）"},
+    {t:"转写校对", log:"同音字修正 40+ 处 · 保留口语特征 · 5 处标注待复核", out:"坐错←做错 · 主宾←主兵 · 斟酒←真酒 · 善始善终←是有时有终\n待复核：~118s 说到底（音似\"倒过来\"）……（示例修正记录）"},
+    {t:"书名识别", log:"综合口播确认：中国人的规矩（口播 196s / 497s）", out:"书名识别结果：中国人的规矩"},
+    {t:"图书核验", log:"双来源核验：微信读书 + 文轩网", out:"《中国人的规矩》刘一达 著 · 马海方 绘 · 东方出版社 · 2023-08（示例核验信息）"},
+    {t:"用户洞察", log:"七段链路生成 · 标注推断依据", out:"核心痛点：职场饭局失礼、得罪人、错失机会\n深层问题：社交场合得体表现能力缺失（推断，置信度中）\n图书承接：把酒桌/年节/说话等场景来龙去脉一次讲透"},
+    {t:"结构拆解", log:"识别钩子机制 + 7 条规矩 + 升华 + 带货转折", out:"钩子：场景共鸣（主要）+ 悬念预告（辅助）\n规矩一 座位不能乱坐 → …… → 升华：规矩的本质是\"心里有别人\""},
+    {t:"大纲 · 新开头", log:"保留功能顺序 · 去除原文表达 · 仅生成一个新开头", out:"新开头：\"马上要参加重要饭局的人，先别急着点菜……\"（示例）"},
+    {t:"二创脚本", log:"基于大纲与新开头 · 相似度检查通过", out:"二创脚本已生成（示例）：完整脚本，未新增任何价格/销量/奖项信息"},
+    {t:"写回多维表格", log:"创建记录 · 上传附件 · 全字段写入 · 状态=已完成", out:"✔ 模拟记录：状态=已完成 · 视频附件=已上传 · 无缺字段"}
+  ];
+  var idx=0, timer=null, logEl, outEl, btn;
+  window.runDemo=function(){
+    logEl=document.getElementById("demoLog");
+    outEl=document.getElementById("demoOut");
+    btn=document.getElementById("demoBtn");
+    if(timer){clearTimeout(timer);timer=null;}
+    logEl.innerHTML="";outEl.style.display="none";idx=0;
+    btn.textContent="⏸ 处理中…";btn.disabled=true;
+    tick();
+  };
+  function tick(){
+    if(idx>=steps.length){
+      outEl.style.display="none";
+      addLog("batch done", "批次处理完成：已完成 1 · 异常 0 · 写入失败 0", "ok");
+      btn.textContent="↻ 重新演示";btn.disabled=false;
+      return;
+    }
+    var s=steps[idx];
+    addLog("["+String(idx+1).padStart(2,"0")+"]", s.t+" — "+s.log);
+    if(s.out){
+      outEl.style.display="block";
+      outEl.innerHTML="<span class=\"label\">输出 · 演示数据</span>\n"+escapeHtml(s.out);
+    }
+    idx++;
+    timer=setTimeout(tick, 620);
+  }
+  function addLog(ts,msg,cls){
+    var d=document.createElement("div");
+    d.className="demo-log";
+    d.innerHTML="<span class=\"ts\">"+ts+"</span>"+(cls?'<span class="'+cls+'">':'')+escapeHtml(msg)+(cls?'</span>':'');
+    logEl.appendChild(d);
+    logEl.scrollTop=logEl.scrollHeight;
+  }
+  function escapeHtml(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+})();
+</script>
+</body>
+</html>
